@@ -1,0 +1,11 @@
+{
+  "name": "Remix SIPAS — Sistem Informasi Pembelajaran \u0026 Absensi Siswa",
+  "description": "Platform terintegrasi absensi QR/GPS siswa, perizinan, kartu pelajar cut-out, pembelajaran digital, dan pelaporan sekolah real-time.",
+  "requestFramePermissions": [
+    "camera",
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

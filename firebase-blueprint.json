@@ -1,0 +1,243 @@
+{
+  "entities": {
+    "Pengguna": {
+      "title": "Pengguna",
+      "description": "Akun pengguna SIPAS dan hak akses peran.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "username": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "namaLengkap": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["admin", "guru", "siswa", "ortu", "kepsek"] },
+        "statusAktif": { "type": "boolean" },
+        "linkedId": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["ownerId", "username", "namaLengkap", "role", "statusAktif", "updatedAt"]
+    },
+    "Kelas": {
+      "title": "Kelas",
+      "description": "Data rombongan belajar dan wali kelas.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "namaKelas": { "type": "string", "minLength": 1, "maxLength": 50 },
+        "tingkat": { "type": "string", "minLength": 1, "maxLength": 20 },
+        "idWaliKelas": { "type": "string", "maxLength": 64 },
+        "namaWaliKelas": { "type": "string", "maxLength": 120 },
+        "tahunAjaranId": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["ownerId", "namaKelas", "tingkat", "updatedAt"]
+    },
+    "Siswa": {
+      "title": "Siswa",
+      "description": "Data induk siswa, kode QR, dan nomor WhatsApp orang tua.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "nisn": { "type": "string", "minLength": 4, "maxLength": 20, "pattern": "^[0-9]+$" },
+        "namaSiswa": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "jenisKelamin": { "type": "string", "enum": ["L", "P"] },
+        "idKelas": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "kodeQr": { "type": "string", "minLength": 3, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "noWaOrtu": { "type": "string", "minLength": 8, "maxLength": 20 },
+        "fotoUrl": { "type": "string", "maxLength": 350000 },
+        "updatedAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["ownerId", "nisn", "namaSiswa", "jenisKelamin", "idKelas", "kodeQr", "noWaOrtu", "updatedAt"]
+    },
+    "Jadwal": {
+      "title": "Jadwal",
+      "description": "Jadwal mata pelajaran per kelas dan hari.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "idKelas": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "hari": { "type": "string", "enum": ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"] },
+        "jamMulai": { "type": "string", "pattern": "^[0-2][0-9]:[0-5][0-9]$" },
+        "jamSelesai": { "type": "string", "pattern": "^[0-2][0-9]:[0-5][0-9]$" },
+        "mataPelajaran": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "namaGuru": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "ruang": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["ownerId", "idKelas", "hari", "jamMulai", "jamSelesai", "mataPelajaran", "namaGuru"]
+    },
+    "Kehadiran": {
+      "title": "Kehadiran",
+      "description": "Rekaman absensi harian siswa melalui QR, Manual, atau GPS.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "idSiswa": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "idTa": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "tanggal": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "jamMasuk": { "type": "string", "maxLength": 10 },
+        "jamPulang": { "type": "string", "maxLength": 10 },
+        "status": { "type": "string", "enum": ["Hadir", "Terlambat", "Sakit", "Izin", "Alpa", "Pending"] },
+        "metodeAbsen": { "type": "string", "enum": ["QR", "Manual", "GPS"] },
+        "keterangan": { "type": "string", "maxLength": 300 },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" }
+      },
+      "required": ["ownerId", "idSiswa", "idTa", "tanggal", "status", "metodeAbsen"]
+    },
+    "Tugas": {
+      "title": "Tugas",
+      "description": "Daftar tugas pembelajaran digital untuk siswa.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "idKelas": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "judul": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "mataPelajaran": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "deskripsi": { "type": "string", "maxLength": 1000 },
+        "tenggat": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "namaGuru": { "type": "string", "maxLength": 120 }
+      },
+      "required": ["ownerId", "idKelas", "judul", "mataPelajaran", "tenggat"]
+    },
+    "Pengajuan": {
+      "title": "Pengajuan",
+      "description": "Pengumpulan tugas oleh siswa.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "idTugas": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "idSiswa": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "catatan": { "type": "string", "maxLength": 500 },
+        "tautan": { "type": "string", "maxLength": 300 },
+        "status": { "type": "string", "enum": ["Dikumpulkan", "Dinilai"] },
+        "nilai": { "type": "number" },
+        "waktuKumpul": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["ownerId", "idTugas", "idSiswa", "status", "waktuKumpul"]
+    },
+    "PermintaanCuti": {
+      "title": "PermintaanCuti",
+      "description": "Pengajuan surat izin atau sakit siswa beserta status verifikasi wali kelas.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "idSiswa": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "tanggal": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "jenis": { "type": "string", "enum": ["Sakit", "Izin"] },
+        "alasan": { "type": "string", "minLength": 3, "maxLength": 400 },
+        "buktiUrl": { "type": "string", "maxLength": 350000 },
+        "statusVerifikasi": { "type": "string", "enum": ["Pending", "Disetujui", "Ditolak"] },
+        "diverifikasiOleh": { "type": "string", "maxLength": 120 }
+      },
+      "required": ["ownerId", "idSiswa", "tanggal", "jenis", "alasan", "statusVerifikasi"]
+    },
+    "Pengumuman": {
+      "title": "Pengumuman",
+      "description": "Pengumuman resmi sekolah dan agenda kegiatan.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "judul": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "isi": { "type": "string", "minLength": 2, "maxLength": 1500 },
+        "targetRole": { "type": "string", "enum": ["Semua", "Guru", "Siswa", "Ortu"] },
+        "penulis": { "type": "string", "maxLength": 120 },
+        "tanggal": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" }
+      },
+      "required": ["ownerId", "judul", "isi", "targetRole", "tanggal"]
+    },
+    "ObrolanOrangTua": {
+      "title": "ObrolanOrangTua",
+      "description": "Pesan komunikasi antara wali kelas dan orang tua/wali murid.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "idSiswa": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "pengirim": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "peranPengirim": { "type": "string", "enum": ["guru", "ortu", "admin"] },
+        "pesan": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "waktu": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["ownerId", "idSiswa", "pengirim", "peranPengirim", "pesan", "waktu"]
+    },
+    "Pengaturan": {
+      "title": "Pengaturan",
+      "description": "Pengaturan sekolah, jam masuk/libur, lokasi GPS, dan desain kartu siswa.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "namaSekolah": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "alamatSekolah": { "type": "string", "maxLength": 250 },
+        "kepalaSekolah": { "type": "string", "maxLength": 120 },
+        "nipKepalaSekolah": { "type": "string", "maxLength": 40 },
+        "latSekolah": { "type": "number" },
+        "lngSekolah": { "type": "number" },
+        "radiusMeter": { "type": "number" },
+        "updatedAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["ownerId", "namaSekolah", "latSekolah", "lngSekolah", "radiusMeter", "updatedAt"]
+    },
+    "LogPemberitahuan": {
+      "title": "LogPemberitahuan",
+      "description": "Log pengiriman notifikasi WhatsApp Gateway dan pesan sistem.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "idSiswa": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "tujuanWa": { "type": "string", "minLength": 6, "maxLength": 24 },
+        "pesan": { "type": "string", "minLength": 2, "maxLength": 600 },
+        "kanal": { "type": "string", "enum": ["WhatsApp", "GoogleChat", "Sistem"] },
+        "statusKirim": { "type": "string", "enum": ["Terkirim", "Antrean", "Gagal"] },
+        "waktu": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["ownerId", "idSiswa", "tujuanWa", "pesan", "kanal", "statusKirim", "waktu"]
+    }
+  },
+  "firestore": {
+    "/pengguna/{docId}": {
+      "schema": { "$ref": "#/entities/Pengguna" },
+      "description": "Daftar profil pengguna dan peran."
+    },
+    "/kelas/{docId}": {
+      "schema": { "$ref": "#/entities/Kelas" },
+      "description": "Data kelas dan wali kelas."
+    },
+    "/siswa/{docId}": {
+      "schema": { "$ref": "#/entities/Siswa" },
+      "description": "Data master siswa."
+    },
+    "/jadwal/{docId}": {
+      "schema": { "$ref": "#/entities/Jadwal" },
+      "description": "Jadwal pelajaran sekolah."
+    },
+    "/kehadiran/{docId}": {
+      "schema": { "$ref": "#/entities/Kehadiran" },
+      "description": "Catatan absensi siswa."
+    },
+    "/tugas/{docId}": {
+      "schema": { "$ref": "#/entities/Tugas" },
+      "description": "Tugas pembelajaran digital."
+    },
+    "/pengajuan/{docId}": {
+      "schema": { "$ref": "#/entities/Pengajuan" },
+      "description": "Pengumpulan tugas siswa."
+    },
+    "/permintaan_cuti/{docId}": {
+      "schema": { "$ref": "#/entities/PermintaanCuti" },
+      "description": "Pengajuan izin/sakit siswa."
+    },
+    "/pengumuman/{docId}": {
+      "schema": { "$ref": "#/entities/Pengumuman" },
+      "description": "Pengumuman sekolah."
+    },
+    "/obrolan_orang_tua/{docId}": {
+      "schema": { "$ref": "#/entities/ObrolanOrangTua" },
+      "description": "Obrolan wali kelas dan orang tua."
+    },
+    "/pengaturan/{docId}": {
+      "schema": { "$ref": "#/entities/Pengaturan" },
+      "description": "Konfigurasi sekolah dan kartu siswa."
+    },
+    "/log_pemberitahuan/{docId}": {
+      "schema": { "$ref": "#/entities/LogPemberitahuan" },
+      "description": "Riwayat notifikasi WhatsApp Gateway dan Google Chat."
+    }
+  }
+}
